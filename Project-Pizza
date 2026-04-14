@@ -1,0 +1,2061 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Red Angel Pizza | Staff Portal – Hicksville, OH</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Oswald:wght@400;600;700&family=Lato:wght@300;400;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --red: #CC0000;
+  --red-dark: #8B0000;
+  --red-bright: #FF2222;
+  --yellow: #FFD700;
+  --yellow-dark: #C8A800;
+  --black: #0A0A0A;
+  --black2: #1A1A1A;
+  --black3: #242424;
+  --gray: #333;
+  --light-gray: #555;
+  --white: #FFFFFF;
+  --off-white: #F5F0E8;
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  font-family: 'Lato', sans-serif;
+  background: var(--black);
+  color: var(--white);
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+/* ======= SCROLLBAR ======= */
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: var(--black2); }
+::-webkit-scrollbar-thumb { background: var(--red); border-radius: 3px; }
+
+/* ======= HIDDEN ======= */
+.hidden { display: none !important; }
+
+/* ======= LOGIN SCREEN ======= */
+#login-screen {
+  position: fixed; inset: 0;
+  background: radial-gradient(ellipse at center, #1a0000 0%, #000 70%);
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  z-index: 9999;
+  gap: 40px;
+}
+.login-logo {
+  display: flex; flex-direction: column; align-items: center; gap: 12px;
+}
+.login-logo h1 {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: clamp(42px, 8vw, 72px);
+  color: var(--red);
+  letter-spacing: 4px;
+  text-shadow: 0 0 30px rgba(204,0,0,0.6), 2px 2px 0 #000;
+  line-height: 1;
+}
+.login-logo .subtitle {
+  font-family: 'Oswald', sans-serif;
+  font-size: 14px;
+  color: var(--yellow);
+  letter-spacing: 6px;
+  text-transform: uppercase;
+}
+.halo {
+  font-size: 36px;
+  animation: haloFloat 3s ease-in-out infinite;
+}
+@keyframes haloFloat {
+  0%,100% { transform: translateY(0) rotate(-5deg); }
+  50% { transform: translateY(-8px) rotate(5deg); }
+}
+.login-card {
+  background: linear-gradient(135deg, var(--black2), var(--black3));
+  border: 1px solid rgba(204,0,0,0.4);
+  border-radius: 12px;
+  padding: 40px;
+  width: min(420px, 90vw);
+  box-shadow: 0 0 60px rgba(204,0,0,0.15);
+}
+.login-card h2 {
+  font-family: 'Oswald', sans-serif;
+  font-size: 20px;
+  color: var(--yellow);
+  text-align: center;
+  margin-bottom: 28px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+}
+.form-group { margin-bottom: 18px; }
+.form-group label {
+  display: block;
+  font-size: 11px;
+  color: var(--yellow);
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  margin-bottom: 6px;
+  font-weight: 700;
+}
+.form-group input, .form-group select, .form-group textarea {
+  width: 100%;
+  background: var(--black);
+  border: 1px solid var(--gray);
+  border-radius: 6px;
+  padding: 12px 14px;
+  color: var(--white);
+  font-family: 'Lato', sans-serif;
+  font-size: 15px;
+  transition: border-color 0.2s;
+  outline: none;
+}
+.form-group input:focus, .form-group select:focus, .form-group textarea:focus {
+  border-color: var(--red);
+  box-shadow: 0 0 0 3px rgba(204,0,0,0.15);
+}
+.form-group textarea { resize: vertical; min-height: 80px; }
+.form-group select option { background: var(--black2); }
+
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+  padding: 12px 24px;
+  border: none; border-radius: 6px;
+  font-family: 'Oswald', sans-serif;
+  font-size: 15px;
+  font-weight: 600;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+.btn-red {
+  background: var(--red);
+  color: var(--white);
+}
+.btn-red:hover { background: var(--red-bright); transform: translateY(-1px); box-shadow: 0 4px 16px rgba(204,0,0,0.4); }
+.btn-yellow {
+  background: var(--yellow);
+  color: var(--black);
+}
+.btn-yellow:hover { background: #ffe033; transform: translateY(-1px); box-shadow: 0 4px 16px rgba(255,215,0,0.35); }
+.btn-ghost {
+  background: transparent;
+  color: var(--white);
+  border: 1px solid var(--gray);
+}
+.btn-ghost:hover { border-color: var(--red); color: var(--red); }
+.btn-danger { background: #550000; color: #ff8888; }
+.btn-danger:hover { background: var(--red-dark); color: var(--white); }
+.btn-full { width: 100%; }
+.btn-sm { padding: 7px 14px; font-size: 13px; }
+
+.login-error {
+  background: rgba(204,0,0,0.15);
+  border: 1px solid var(--red);
+  border-radius: 6px;
+  padding: 10px 14px;
+  color: #ff8888;
+  font-size: 14px;
+  text-align: center;
+  margin-bottom: 16px;
+}
+
+/* ======= APP SHELL ======= */
+#app { display: flex; min-height: 100vh; }
+
+/* ======= SIDEBAR ======= */
+#sidebar {
+  width: 240px;
+  background: var(--black2);
+  border-right: 1px solid rgba(204,0,0,0.25);
+  display: flex;
+  flex-direction: column;
+  position: fixed;
+  top: 0; left: 0; bottom: 0;
+  z-index: 100;
+  transition: transform 0.3s;
+}
+.sidebar-brand {
+  padding: 20px 20px 16px;
+  border-bottom: 1px solid rgba(204,0,0,0.2);
+  text-align: center;
+}
+.sidebar-brand h2 {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 22px;
+  color: var(--red);
+  letter-spacing: 3px;
+  line-height: 1.1;
+}
+.sidebar-brand p {
+  font-size: 10px;
+  color: var(--yellow);
+  letter-spacing: 2px;
+  margin-top: 2px;
+}
+.sidebar-nav { flex: 1; padding: 16px 0; overflow-y: auto; }
+.nav-item {
+  display: flex; align-items: center; gap: 12px;
+  padding: 12px 20px;
+  cursor: pointer;
+  font-family: 'Oswald', sans-serif;
+  font-size: 14px;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  color: #aaa;
+  border-left: 3px solid transparent;
+  transition: all 0.2s;
+  position: relative;
+}
+.nav-item:hover { background: rgba(204,0,0,0.08); color: var(--white); }
+.nav-item.active { background: rgba(204,0,0,0.15); color: var(--red); border-left-color: var(--red); }
+.nav-item .nav-icon { font-size: 18px; width: 22px; text-align: center; }
+.nav-badge {
+  position: absolute; right: 14px; top: 50%; transform: translateY(-50%);
+  background: var(--red);
+  color: var(--white);
+  font-size: 10px;
+  font-family: 'Lato', sans-serif;
+  border-radius: 10px;
+  padding: 2px 6px;
+  min-width: 18px;
+  text-align: center;
+}
+.sidebar-footer {
+  padding: 16px;
+  border-top: 1px solid rgba(204,0,0,0.2);
+}
+.user-badge {
+  display: flex; align-items: center; gap: 10px;
+  padding: 10px;
+  background: var(--black3);
+  border-radius: 8px;
+  margin-bottom: 10px;
+}
+.user-avatar {
+  width: 36px; height: 36px;
+  border-radius: 50%;
+  background: var(--red);
+  display: flex; align-items: center; justify-content: center;
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 16px;
+  color: var(--white);
+  flex-shrink: 0;
+  overflow: hidden;
+}
+.user-avatar img { width: 100%; height: 100%; object-fit: cover; }
+.user-info { flex: 1; min-width: 0; }
+.user-name { font-size: 13px; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.user-role { font-size: 10px; color: var(--yellow); letter-spacing: 1px; text-transform: uppercase; }
+
+/* ======= MAIN CONTENT ======= */
+#main {
+  margin-left: 240px;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+.topbar {
+  height: 56px;
+  background: var(--black2);
+  border-bottom: 1px solid rgba(204,0,0,0.2);
+  display: flex;
+  align-items: center;
+  padding: 0 28px;
+  justify-content: space-between;
+  position: sticky; top: 0; z-index: 50;
+}
+.topbar-title {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 24px;
+  color: var(--yellow);
+  letter-spacing: 2px;
+}
+.topbar-actions { display: flex; align-items: center; gap: 12px; }
+.notification-btn {
+  position: relative;
+  background: none; border: none; cursor: pointer;
+  font-size: 20px; color: #aaa;
+  transition: color 0.2s;
+  padding: 4px;
+}
+.notification-btn:hover { color: var(--yellow); }
+.notification-dot {
+  position: absolute; top: 2px; right: 2px;
+  width: 8px; height: 8px;
+  background: var(--red);
+  border-radius: 50%;
+  border: 1px solid var(--black2);
+  animation: pulse 2s infinite;
+}
+@keyframes pulse { 0%,100%{opacity:1;} 50%{opacity:0.4;} }
+
+/* ======= PAGE CONTENT ======= */
+.page { padding: 28px; display: none; }
+.page.active { display: block; }
+
+.page-header {
+  display: flex; align-items: center; justify-content: space-between;
+  margin-bottom: 28px;
+  flex-wrap: wrap; gap: 14px;
+}
+.page-header h2 {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 36px;
+  color: var(--red);
+  letter-spacing: 2px;
+}
+.page-header h2 span { color: var(--yellow); }
+
+/* ======= CARDS ======= */
+.card {
+  background: var(--black2);
+  border: 1px solid rgba(255,255,255,0.06);
+  border-radius: 10px;
+  padding: 20px;
+  margin-bottom: 18px;
+}
+.card-title {
+  font-family: 'Oswald', sans-serif;
+  font-size: 16px;
+  color: var(--yellow);
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  margin-bottom: 14px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid rgba(255,215,0,0.15);
+}
+
+/* ======= DASHBOARD ======= */
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 16px;
+  margin-bottom: 24px;
+}
+.stat-card {
+  background: var(--black2);
+  border: 1px solid rgba(204,0,0,0.2);
+  border-radius: 10px;
+  padding: 20px;
+  text-align: center;
+  transition: border-color 0.2s;
+}
+.stat-card:hover { border-color: var(--red); }
+.stat-icon { font-size: 28px; margin-bottom: 8px; }
+.stat-num {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 36px;
+  color: var(--red);
+}
+.stat-label { font-size: 11px; color: #888; letter-spacing: 1px; text-transform: uppercase; margin-top: 2px; }
+
+/* ======= EMPLOYEE DIRECTORY ======= */
+.emp-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  gap: 18px;
+}
+.emp-card {
+  background: var(--black2);
+  border: 1px solid rgba(255,255,255,0.06);
+  border-radius: 10px;
+  overflow: hidden;
+  transition: transform 0.2s, box-shadow 0.2s, border-color 0.2s;
+}
+.emp-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 8px 30px rgba(204,0,0,0.2);
+  border-color: rgba(204,0,0,0.4);
+}
+.emp-img {
+  width: 100%; height: 180px;
+  object-fit: cover;
+  background: var(--black3);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 64px;
+  color: #333;
+}
+.emp-img img { width: 100%; height: 100%; object-fit: cover; }
+.emp-body { padding: 16px; }
+.emp-name {
+  font-family: 'Oswald', sans-serif;
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--white);
+  margin-bottom: 4px;
+}
+.emp-pos {
+  font-size: 12px;
+  color: var(--yellow);
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  margin-bottom: 8px;
+}
+.emp-phone {
+  font-size: 13px;
+  color: #aaa;
+  display: flex; align-items: center; gap: 6px;
+}
+.emp-actions { display: flex; gap: 8px; margin-top: 12px; }
+
+/* ======= SCHEDULE ======= */
+.schedule-grid {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 10px;
+  margin-bottom: 20px;
+}
+.day-col {
+  background: var(--black2);
+  border: 1px solid rgba(255,255,255,0.06);
+  border-radius: 8px;
+  overflow: hidden;
+}
+.day-header {
+  background: var(--red-dark);
+  padding: 8px 4px;
+  text-align: center;
+  font-family: 'Oswald', sans-serif;
+  font-size: 13px;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  color: var(--yellow);
+}
+.day-date {
+  font-size: 10px;
+  color: #bbb;
+  font-family: 'Lato', sans-serif;
+  margin-top: 2px;
+  letter-spacing: 0;
+}
+.day-shifts { padding: 8px; min-height: 80px; }
+.shift-chip {
+  background: rgba(204,0,0,0.2);
+  border: 1px solid rgba(204,0,0,0.35);
+  border-radius: 4px;
+  padding: 4px 6px;
+  margin-bottom: 4px;
+  font-size: 11px;
+  color: var(--white);
+}
+.shift-chip .shift-name { font-weight: 700; color: var(--yellow); font-size: 10px; }
+.shift-chip .shift-time { color: #ccc; }
+
+/* ======= SCHEDULE TABLE (LIST VIEW) ======= */
+.schedule-table { width: 100%; border-collapse: collapse; }
+.schedule-table th {
+  background: var(--red-dark);
+  color: var(--yellow);
+  font-family: 'Oswald', sans-serif;
+  font-size: 13px;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  padding: 10px 14px;
+  text-align: left;
+}
+.schedule-table td {
+  padding: 10px 14px;
+  border-bottom: 1px solid rgba(255,255,255,0.05);
+  font-size: 14px;
+  vertical-align: middle;
+}
+.schedule-table tr:hover td { background: rgba(204,0,0,0.06); }
+
+/* ======= RULES ======= */
+.rule-item {
+  background: var(--black2);
+  border-left: 3px solid var(--red);
+  border-radius: 0 8px 8px 0;
+  padding: 16px 20px;
+  margin-bottom: 12px;
+  transition: border-left-color 0.2s;
+}
+.rule-item:hover { border-left-color: var(--yellow); }
+.rule-num {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 28px;
+  color: var(--red);
+  line-height: 1;
+  margin-bottom: 4px;
+}
+.rule-title {
+  font-family: 'Oswald', sans-serif;
+  font-size: 15px;
+  color: var(--yellow);
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  margin-bottom: 6px;
+}
+.rule-text { font-size: 14px; color: #ccc; line-height: 1.6; }
+.rule-actions { display: flex; gap: 8px; margin-top: 10px; }
+
+/* ======= SHIFT CHANGE ======= */
+.shift-request {
+  background: var(--black2);
+  border: 1px solid rgba(255,255,255,0.06);
+  border-radius: 10px;
+  padding: 18px;
+  margin-bottom: 14px;
+  display: flex;
+  align-items: flex-start;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+.shift-request-info { flex: 1; min-width: 200px; }
+.shift-request-name {
+  font-family: 'Oswald', sans-serif;
+  font-size: 16px;
+  color: var(--white);
+  margin-bottom: 4px;
+}
+.shift-request-details { font-size: 13px; color: #aaa; line-height: 1.5; }
+.shift-badge {
+  padding: 4px 10px;
+  border-radius: 20px;
+  font-size: 11px;
+  font-family: 'Oswald', sans-serif;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  font-weight: 700;
+}
+.badge-pending { background: rgba(255,215,0,0.15); color: var(--yellow); border: 1px solid rgba(255,215,0,0.3); }
+.badge-approved { background: rgba(0,200,80,0.15); color: #4ade80; border: 1px solid rgba(0,200,80,0.3); }
+.badge-denied { background: rgba(204,0,0,0.15); color: #ff8888; border: 1px solid rgba(204,0,0,0.3); }
+
+/* ======= CHAT ======= */
+#chat-page { display: none; height: calc(100vh - 56px); padding: 0; flex-direction: column; }
+#chat-page.active { display: flex; }
+.chat-header {
+  padding: 16px 24px;
+  border-bottom: 1px solid rgba(204,0,0,0.2);
+  display: flex; align-items: center; gap: 12px;
+}
+.chat-header h2 {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 24px;
+  color: var(--yellow);
+  letter-spacing: 2px;
+}
+.chat-online {
+  font-size: 12px;
+  color: #4ade80;
+  display: flex; align-items: center; gap: 5px;
+  margin-left: auto;
+}
+.chat-online::before { content: '●'; font-size: 10px; }
+.chat-messages {
+  flex: 1;
+  overflow-y: auto;
+  padding: 20px 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+.chat-msg {
+  display: flex;
+  gap: 12px;
+  align-items: flex-start;
+  max-width: 75%;
+  animation: msgIn 0.3s ease;
+}
+@keyframes msgIn {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.chat-msg.mine {
+  flex-direction: row-reverse;
+  align-self: flex-end;
+}
+.chat-avatar {
+  width: 36px; height: 36px;
+  border-radius: 50%;
+  background: var(--red-dark);
+  display: flex; align-items: center; justify-content: center;
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 15px;
+  color: var(--white);
+  flex-shrink: 0;
+  overflow: hidden;
+}
+.chat-avatar img { width: 100%; height: 100%; object-fit: cover; }
+.chat-bubble {
+  background: var(--black3);
+  border: 1px solid rgba(255,255,255,0.08);
+  border-radius: 12px;
+  padding: 10px 14px;
+  flex: 1;
+}
+.chat-msg.mine .chat-bubble {
+  background: rgba(139,0,0,0.5);
+  border-color: rgba(204,0,0,0.4);
+}
+.chat-msg-sender {
+  font-size: 11px;
+  color: var(--yellow);
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  margin-bottom: 4px;
+}
+.chat-msg-text { font-size: 14px; color: #e0e0e0; line-height: 1.5; }
+.chat-msg-time { font-size: 10px; color: #555; margin-top: 4px; }
+.chat-input-area {
+  padding: 16px 24px;
+  border-top: 1px solid rgba(204,0,0,0.2);
+  display: flex;
+  gap: 12px;
+  align-items: flex-end;
+}
+.chat-input {
+  flex: 1;
+  background: var(--black3);
+  border: 1px solid rgba(255,255,255,0.1);
+  border-radius: 24px;
+  padding: 12px 20px;
+  color: var(--white);
+  font-family: 'Lato', sans-serif;
+  font-size: 14px;
+  outline: none;
+  resize: none;
+  max-height: 120px;
+  transition: border-color 0.2s;
+  line-height: 1.4;
+}
+.chat-input:focus { border-color: var(--red); }
+.chat-send {
+  width: 44px; height: 44px;
+  background: var(--red);
+  border: none;
+  border-radius: 50%;
+  cursor: pointer;
+  font-size: 18px;
+  display: flex; align-items: center; justify-content: center;
+  transition: all 0.2s;
+  flex-shrink: 0;
+}
+.chat-send:hover { background: var(--red-bright); transform: scale(1.1); }
+
+/* ======= NOTIFICATION TOAST ======= */
+#toast-container {
+  position: fixed;
+  top: 70px; right: 20px;
+  z-index: 9998;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  pointer-events: none;
+}
+.toast {
+  background: var(--black2);
+  border: 1px solid rgba(204,0,0,0.5);
+  border-left: 4px solid var(--red);
+  border-radius: 8px;
+  padding: 12px 16px;
+  min-width: 280px;
+  max-width: 340px;
+  box-shadow: 0 4px 20px rgba(0,0,0,0.5);
+  animation: toastIn 0.3s ease;
+  pointer-events: all;
+}
+@keyframes toastIn {
+  from { opacity: 0; transform: translateX(40px); }
+  to { opacity: 1; transform: translateX(0); }
+}
+.toast-title { font-family: 'Oswald', sans-serif; font-size: 13px; color: var(--yellow); letter-spacing: 1px; text-transform: uppercase; margin-bottom: 3px; }
+.toast-body { font-size: 13px; color: #ccc; }
+
+/* ======= MODAL ======= */
+.modal-overlay {
+  position: fixed; inset: 0;
+  background: rgba(0,0,0,0.75);
+  z-index: 500;
+  display: flex; align-items: center; justify-content: center;
+  backdrop-filter: blur(4px);
+}
+.modal {
+  background: var(--black2);
+  border: 1px solid rgba(204,0,0,0.4);
+  border-radius: 12px;
+  padding: 28px;
+  width: min(560px, 92vw);
+  max-height: 85vh;
+  overflow-y: auto;
+  animation: modalIn 0.25s ease;
+}
+@keyframes modalIn {
+  from { opacity: 0; transform: scale(0.95); }
+  to { opacity: 1; transform: scale(1); }
+}
+.modal-header {
+  display: flex; align-items: center; justify-content: space-between;
+  margin-bottom: 22px;
+}
+.modal-title {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 28px;
+  color: var(--red);
+  letter-spacing: 2px;
+}
+.modal-close {
+  background: none; border: none; cursor: pointer;
+  font-size: 22px; color: #777;
+  transition: color 0.2s;
+  padding: 4px;
+}
+.modal-close:hover { color: var(--red); }
+.modal-footer { display: flex; gap: 10px; justify-content: flex-end; margin-top: 20px; }
+
+/* ======= ADMIN PANEL ======= */
+.admin-tabs {
+  display: flex; gap: 4px;
+  background: var(--black3);
+  border-radius: 8px;
+  padding: 4px;
+  margin-bottom: 24px;
+  flex-wrap: wrap;
+}
+.admin-tab {
+  flex: 1;
+  padding: 8px 14px;
+  border: none;
+  border-radius: 6px;
+  background: transparent;
+  color: #888;
+  font-family: 'Oswald', sans-serif;
+  font-size: 13px;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: all 0.2s;
+  min-width: max-content;
+}
+.admin-tab.active { background: var(--red); color: var(--white); }
+.admin-tab-content { display: none; }
+.admin-tab-content.active { display: block; }
+
+/* ======= DIVIDER ======= */
+.divider {
+  height: 1px;
+  background: rgba(255,255,255,0.06);
+  margin: 20px 0;
+}
+
+/* ======= FLAMEBAR ======= */
+.flame-bar {
+  height: 3px;
+  background: linear-gradient(90deg, var(--red-dark), var(--red), var(--yellow), var(--red), var(--red-dark));
+  background-size: 200%;
+  animation: flameMarch 3s linear infinite;
+}
+@keyframes flameMarch { to { background-position: 200% 0; } }
+
+/* ======= IMAGE UPLOAD PREVIEW ======= */
+.img-preview {
+  width: 100%; height: 140px;
+  border-radius: 6px;
+  border: 2px dashed var(--gray);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 36px;
+  color: #555;
+  margin-bottom: 8px;
+  overflow: hidden;
+  cursor: pointer;
+  transition: border-color 0.2s;
+}
+.img-preview:hover { border-color: var(--red); }
+.img-preview img { width: 100%; height: 100%; object-fit: cover; }
+
+/* ======= MOBILE ======= */
+.hamburger {
+  display: none;
+  background: none;
+  border: none;
+  cursor: pointer;
+  font-size: 22px;
+  color: var(--white);
+  padding: 4px;
+}
+.sidebar-overlay {
+  display: none;
+  position: fixed; inset: 0;
+  background: rgba(0,0,0,0.6);
+  z-index: 99;
+}
+
+@media (max-width: 768px) {
+  #sidebar { transform: translateX(-100%); }
+  #sidebar.open { transform: translateX(0); }
+  .sidebar-overlay.visible { display: block; }
+  #main { margin-left: 0; }
+  .hamburger { display: block; }
+  .schedule-grid { grid-template-columns: repeat(2, 1fr); }
+  .emp-grid { grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); }
+}
+
+/* ======= WELCOME BANNER ======= */
+.welcome-banner {
+  background: linear-gradient(135deg, var(--red-dark) 0%, #3a0000 100%);
+  border: 1px solid rgba(204,0,0,0.3);
+  border-radius: 12px;
+  padding: 24px 28px;
+  margin-bottom: 24px;
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+.welcome-emoji { font-size: 48px; }
+.welcome-text h3 {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 28px;
+  color: var(--yellow);
+  letter-spacing: 2px;
+  line-height: 1;
+}
+.welcome-text p { font-size: 14px; color: #ccc; margin-top: 4px; }
+
+/* ======= SEARCH BAR ======= */
+.search-bar {
+  display: flex; align-items: center; gap: 10px;
+  background: var(--black3);
+  border: 1px solid rgba(255,255,255,0.08);
+  border-radius: 8px;
+  padding: 8px 14px;
+  margin-bottom: 20px;
+}
+.search-bar input {
+  background: none; border: none; outline: none;
+  color: var(--white); font-family: 'Lato', sans-serif; font-size: 14px;
+  flex: 1;
+}
+.search-bar span { color: #666; font-size: 16px; }
+
+/* ======= EMPTY STATE ======= */
+.empty-state {
+  text-align: center;
+  padding: 48px 20px;
+  color: #555;
+}
+.empty-state .empty-icon { font-size: 52px; margin-bottom: 12px; }
+.empty-state p { font-size: 15px; margin-bottom: 16px; }
+</style>
+</head>
+<body>
+
+<div class="flame-bar"></div>
+
+<!-- TOAST -->
+<div id="toast-container"></div>
+
+<!-- LOGIN -->
+<div id="login-screen">
+  <div class="login-logo">
+    <div class="halo">😇</div>
+    <h1>Red Angel Pizza</h1>
+    <div class="subtitle">Staff Portal · Hicksville, OH</div>
+  </div>
+  <div class="login-card">
+    <h2>🔐 Sign In</h2>
+    <div id="login-error" class="login-error hidden"></div>
+    <div class="form-group">
+      <label>Username</label>
+      <input type="text" id="login-user" placeholder="Enter username" autocomplete="username">
+    </div>
+    <div class="form-group">
+      <label>Password</label>
+      <input type="password" id="login-pass" placeholder="Enter password" autocomplete="current-password">
+    </div>
+    <button class="btn btn-red btn-full" onclick="doLogin()">Sign In</button>
+  </div>
+</div>
+
+<!-- SIDEBAR OVERLAY (mobile) -->
+<div class="sidebar-overlay" id="sidebar-overlay" onclick="closeSidebar()"></div>
+
+<!-- APP -->
+<div id="app" class="hidden">
+  <nav id="sidebar">
+    <div class="sidebar-brand">
+      <div style="font-size:24px;">😇🍕</div>
+      <h2>Red Angel<br>Pizza</h2>
+      <p>Staff Portal</p>
+    </div>
+    <div class="sidebar-nav">
+      <div class="nav-item active" onclick="showPage('dashboard')" data-page="dashboard">
+        <span class="nav-icon">🏠</span> Dashboard
+      </div>
+      <div class="nav-item" onclick="showPage('directory')" data-page="directory">
+        <span class="nav-icon">👥</span> Employee Directory
+      </div>
+      <div class="nav-item" onclick="showPage('schedule')" data-page="schedule">
+        <span class="nav-icon">📅</span> Monthly Schedule
+      </div>
+      <div class="nav-item" onclick="showPage('rules')" data-page="rules">
+        <span class="nav-icon">📋</span> Staff Rules
+      </div>
+      <div class="nav-item" onclick="showPage('shifts')" data-page="shifts">
+        <span class="nav-icon">🔄</span> Shift Changes
+        <span class="nav-badge hidden" id="shift-badge">0</span>
+      </div>
+      <div class="nav-item" onclick="showPage('chat')" data-page="chat">
+        <span class="nav-icon">💬</span> Group Chat
+        <span class="nav-badge hidden" id="chat-badge">0</span>
+      </div>
+      <div class="nav-item admin-only hidden" onclick="showPage('admin')" data-page="admin">
+        <span class="nav-icon">⚙️</span> Admin Panel
+      </div>
+    </div>
+    <div class="sidebar-footer">
+      <div class="user-badge">
+        <div class="user-avatar" id="sidebar-avatar">?</div>
+        <div class="user-info">
+          <div class="user-name" id="sidebar-name">Loading...</div>
+          <div class="user-role" id="sidebar-role">Staff</div>
+        </div>
+      </div>
+      <button class="btn btn-ghost btn-full btn-sm" onclick="doLogout()">🚪 Sign Out</button>
+    </div>
+  </nav>
+
+  <div id="main">
+    <div class="topbar">
+      <div style="display:flex;align-items:center;gap:12px;">
+        <button class="hamburger" onclick="toggleSidebar()">☰</button>
+        <div class="topbar-title" id="topbar-title">Dashboard</div>
+      </div>
+      <div class="topbar-actions">
+        <button class="notification-btn" onclick="showPage('chat')" title="New messages" id="notif-btn">
+          🔔<span class="notification-dot hidden" id="notif-dot"></span>
+        </button>
+      </div>
+    </div>
+
+    <!-- DASHBOARD -->
+    <div class="page active" id="page-dashboard">
+      <div class="welcome-banner">
+        <div class="welcome-emoji">🍕</div>
+        <div class="welcome-text">
+          <h3>Welcome Back, <span id="welcome-name">Staff!</span></h3>
+          <p id="welcome-date"></p>
+        </div>
+      </div>
+      <div class="stats-grid">
+        <div class="stat-card">
+          <div class="stat-icon">👥</div>
+          <div class="stat-num" id="stat-employees">0</div>
+          <div class="stat-label">Employees</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-icon">🔄</div>
+          <div class="stat-num" id="stat-shifts">0</div>
+          <div class="stat-label">Pending Shifts</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-icon">💬</div>
+          <div class="stat-num" id="stat-messages">0</div>
+          <div class="stat-label">Messages Today</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-icon">📋</div>
+          <div class="stat-num" id="stat-rules">0</div>
+          <div class="stat-label">Staff Rules</div>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-title">📢 Quick Links</div>
+        <div style="display:flex;flex-wrap:wrap;gap:10px;">
+          <button class="btn btn-red" onclick="showPage('directory')">👥 View Directory</button>
+          <button class="btn btn-yellow" onclick="showPage('schedule')">📅 See Schedule</button>
+          <button class="btn btn-ghost" onclick="showPage('shifts')">🔄 Request Shift Change</button>
+          <button class="btn btn-ghost" onclick="showPage('chat')">💬 Group Chat</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- DIRECTORY -->
+    <div class="page" id="page-directory">
+      <div class="page-header">
+        <h2>Employee <span>Directory</span></h2>
+        <button class="btn btn-red admin-only hidden" onclick="openAddEmployee()">+ Add Employee</button>
+      </div>
+      <div class="search-bar">
+        <span>🔍</span>
+        <input type="text" placeholder="Search employees by name or position..." id="emp-search" oninput="renderEmployees()">
+      </div>
+      <div class="emp-grid" id="emp-grid"></div>
+    </div>
+
+    <!-- SCHEDULE -->
+    <div class="page" id="page-schedule">
+      <div class="page-header">
+        <h2>Monthly <span>Schedule</span></h2>
+        <button class="btn btn-red admin-only hidden" onclick="openAddShiftEntry()">+ Add Shift</button>
+      </div>
+      <div class="card">
+        <div class="card-title">📅 <span id="schedule-month-label">Schedule</span></div>
+        <div style="display:flex;gap:10px;margin-bottom:16px;flex-wrap:wrap;align-items:center;">
+          <button class="btn btn-ghost btn-sm" onclick="changeMonth(-1)">◀ Prev</button>
+          <span id="month-display" style="font-family:'Oswald',sans-serif;font-size:16px;color:var(--yellow);letter-spacing:1px;"></span>
+          <button class="btn btn-ghost btn-sm" onclick="changeMonth(1)">Next ▶</button>
+        </div>
+        <div class="schedule-grid" id="schedule-grid"></div>
+        <div style="margin-top:20px;">
+          <div class="card-title">All Scheduled Shifts</div>
+          <table class="schedule-table" id="schedule-list"><thead><tr>
+            <th>Name</th><th>Date</th><th>Start</th><th>End</th><th>Position</th><th class="admin-only">Actions</th>
+          </tr></thead><tbody id="schedule-tbody"></tbody></table>
+        </div>
+      </div>
+    </div>
+
+    <!-- RULES -->
+    <div class="page" id="page-rules">
+      <div class="page-header">
+        <h2>Staff <span>Rules</span></h2>
+        <button class="btn btn-red admin-only hidden" onclick="openAddRule()">+ Add Rule</button>
+      </div>
+      <div id="rules-list"></div>
+    </div>
+
+    <!-- SHIFTS -->
+    <div class="page" id="page-shifts">
+      <div class="page-header">
+        <h2>Shift Change <span>Portal</span></h2>
+        <button class="btn btn-red" onclick="openShiftRequest()">+ Request Change</button>
+      </div>
+      <div id="my-shift-requests"></div>
+      <div id="all-shift-requests" class="admin-only hidden"></div>
+    </div>
+
+    <!-- CHAT -->
+    <div class="page" id="page-chat">
+      <div class="chat-header">
+        <span style="font-size:22px;">💬</span>
+        <h2>Team Chat</h2>
+        <div class="chat-online" id="online-count">All Staff</div>
+      </div>
+      <div class="chat-messages" id="chat-messages"></div>
+      <div class="chat-input-area">
+        <textarea class="chat-input" id="chat-input" placeholder="Type a message to the team..." rows="1"
+          onkeydown="if(event.key==='Enter'&&!event.shiftKey){event.preventDefault();sendChat();}"></textarea>
+        <button class="chat-send" onclick="sendChat()">➤</button>
+      </div>
+    </div>
+
+    <!-- ADMIN -->
+    <div class="page" id="page-admin">
+      <div class="page-header">
+        <h2>Admin <span>Panel</span></h2>
+      </div>
+      <div class="admin-tabs">
+        <button class="admin-tab active" onclick="showAdminTab('accounts')">👤 Accounts</button>
+        <button class="admin-tab" onclick="showAdminTab('site')">⚙️ Site Settings</button>
+        <button class="admin-tab" onclick="showAdminTab('export')">📤 Data</button>
+      </div>
+      <!-- Accounts Tab -->
+      <div class="admin-tab-content active" id="atab-accounts">
+        <div class="page-header" style="margin-bottom:16px;">
+          <div style="font-family:'Oswald',sans-serif;font-size:18px;color:var(--yellow);">Manage User Accounts</div>
+          <button class="btn btn-red btn-sm" onclick="openAddUser()">+ New Account</button>
+        </div>
+        <div id="accounts-list"></div>
+      </div>
+      <!-- Site Tab -->
+      <div class="admin-tab-content" id="atab-site">
+        <div class="card">
+          <div class="card-title">🏪 Restaurant Info</div>
+          <div class="form-group"><label>Restaurant Name</label><input type="text" id="site-name" value="Red Angel Pizza"></div>
+          <div class="form-group"><label>Location</label><input type="text" id="site-location" value="Hicksville, OH"></div>
+          <div class="form-group"><label>Phone</label><input type="text" id="site-phone" value=""></div>
+          <div class="form-group"><label>Address</label><input type="text" id="site-address" value=""></div>
+          <button class="btn btn-yellow" onclick="saveSiteSettings()">💾 Save Settings</button>
+        </div>
+        <div class="card">
+          <div class="card-title">🗑️ Danger Zone</div>
+          <p style="color:#888;font-size:13px;margin-bottom:14px;">These actions are irreversible. Use with extreme caution.</p>
+          <div style="display:flex;flex-wrap:wrap;gap:10px;">
+            <button class="btn btn-danger btn-sm" onclick="clearData('messages')">🗑️ Clear All Chat</button>
+            <button class="btn btn-danger btn-sm" onclick="clearData('shifts')">🗑️ Clear Shift Requests</button>
+            <button class="btn btn-danger btn-sm" onclick="clearData('schedule')">🗑️ Clear Schedule</button>
+          </div>
+        </div>
+      </div>
+      <!-- Export Tab -->
+      <div class="admin-tab-content" id="atab-export">
+        <div class="card">
+          <div class="card-title">📤 Export Data</div>
+          <p style="color:#888;font-size:13px;margin-bottom:16px;">Download a backup of your portal data as JSON files.</p>
+          <div style="display:flex;flex-wrap:wrap;gap:10px;">
+            <button class="btn btn-ghost" onclick="exportData('employees')">👥 Employees</button>
+            <button class="btn btn-ghost" onclick="exportData('schedule')">📅 Schedule</button>
+            <button class="btn btn-ghost" onclick="exportData('rules')">📋 Rules</button>
+            <button class="btn btn-ghost" onclick="exportData('shifts')">🔄 Shift Requests</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- =================== MODALS =================== -->
+
+<!-- Add/Edit Employee Modal -->
+<div class="modal-overlay hidden" id="modal-employee">
+  <div class="modal">
+    <div class="modal-header">
+      <div class="modal-title" id="emp-modal-title">Add Employee</div>
+      <button class="modal-close" onclick="closeModal('modal-employee')">✕</button>
+    </div>
+    <input type="hidden" id="emp-edit-id">
+    <div style="text-align:center;">
+      <div class="img-preview" id="emp-img-preview" onclick="document.getElementById('emp-img-input').click()">
+        <span id="emp-img-placeholder">📷</span>
+      </div>
+      <input type="file" id="emp-img-input" accept="image/*" class="hidden" onchange="previewEmpImg(this)">
+      <small style="color:#666;">Click to upload photo</small>
+    </div>
+    <input type="hidden" id="emp-img-data">
+    <div class="form-group"><label>Full Name</label><input type="text" id="emp-name" placeholder="e.g. Jane Smith"></div>
+    <div class="form-group"><label>Position</label>
+      <select id="emp-position">
+        <option>Manager</option><option>Assistant Manager</option><option>Cook</option>
+        <option>Prep Cook</option><option>Cashier</option><option>Delivery Driver</option>
+        <option>Server</option><option>Dishwasher</option><option>Host/Hostess</option><option>Other</option>
+      </select>
+    </div>
+    <div class="form-group"><label>Phone Number</label><input type="tel" id="emp-phone" placeholder="(419) 555-0000"></div>
+    <div class="form-group"><label>Email</label><input type="email" id="emp-email" placeholder="jane@example.com"></div>
+    <div class="form-group"><label>Start Date</label><input type="date" id="emp-startdate"></div>
+    <div class="modal-footer">
+      <button class="btn btn-ghost" onclick="closeModal('modal-employee')">Cancel</button>
+      <button class="btn btn-red" onclick="saveEmployee()">💾 Save Employee</button>
+    </div>
+  </div>
+</div>
+
+<!-- Add Rule Modal -->
+<div class="modal-overlay hidden" id="modal-rule">
+  <div class="modal">
+    <div class="modal-header">
+      <div class="modal-title" id="rule-modal-title">Add Rule</div>
+      <button class="modal-close" onclick="closeModal('modal-rule')">✕</button>
+    </div>
+    <input type="hidden" id="rule-edit-id">
+    <div class="form-group"><label>Rule Title</label><input type="text" id="rule-title" placeholder="e.g. Punctuality Policy"></div>
+    <div class="form-group"><label>Rule Details</label>
+      <textarea id="rule-text" placeholder="Describe the rule in detail..."></textarea>
+    </div>
+    <div class="modal-footer">
+      <button class="btn btn-ghost" onclick="closeModal('modal-rule')">Cancel</button>
+      <button class="btn btn-red" onclick="saveRule()">💾 Save Rule</button>
+    </div>
+  </div>
+</div>
+
+<!-- Add Schedule Entry Modal -->
+<div class="modal-overlay hidden" id="modal-schedule">
+  <div class="modal">
+    <div class="modal-header">
+      <div class="modal-title">Add Shift to Schedule</div>
+      <button class="modal-close" onclick="closeModal('modal-schedule')">✕</button>
+    </div>
+    <div class="form-group"><label>Employee Name</label>
+      <select id="sched-emp"><option value="">Select Employee...</option></select>
+    </div>
+    <div class="form-group"><label>Date</label><input type="date" id="sched-date"></div>
+    <div class="form-group"><label>Start Time</label><input type="time" id="sched-start"></div>
+    <div class="form-group"><label>End Time</label><input type="time" id="sched-end"></div>
+    <div class="form-group"><label>Position / Role</label><input type="text" id="sched-role" placeholder="e.g. Cook, Cashier..."></div>
+    <div class="form-group"><label>Notes</label><textarea id="sched-notes" placeholder="Optional notes..."></textarea></div>
+    <div class="modal-footer">
+      <button class="btn btn-ghost" onclick="closeModal('modal-schedule')">Cancel</button>
+      <button class="btn btn-red" onclick="saveScheduleEntry()">💾 Add to Schedule</button>
+    </div>
+  </div>
+</div>
+
+<!-- Shift Request Modal -->
+<div class="modal-overlay hidden" id="modal-shift">
+  <div class="modal">
+    <div class="modal-header">
+      <div class="modal-title">Request Shift Change</div>
+      <button class="modal-close" onclick="closeModal('modal-shift')">✕</button>
+    </div>
+    <div class="form-group"><label>My Shift Date</label><input type="date" id="sr-mydate"></div>
+    <div class="form-group"><label>My Shift Time</label><input type="time" id="sr-mytime"></div>
+    <div class="form-group"><label>Looking to Swap With</label><input type="text" id="sr-swapname" placeholder="Employee name (if known)"></div>
+    <div class="form-group"><label>Reason</label><textarea id="sr-reason" placeholder="Briefly explain why you need the change..."></textarea></div>
+    <div class="modal-footer">
+      <button class="btn btn-ghost" onclick="closeModal('modal-shift')">Cancel</button>
+      <button class="btn btn-red" onclick="saveShiftRequest()">📤 Submit Request</button>
+    </div>
+  </div>
+</div>
+
+<!-- Add User Modal -->
+<div class="modal-overlay hidden" id="modal-user">
+  <div class="modal">
+    <div class="modal-header">
+      <div class="modal-title" id="user-modal-title">New Account</div>
+      <button class="modal-close" onclick="closeModal('modal-user')">✕</button>
+    </div>
+    <input type="hidden" id="user-edit-id">
+    <div class="form-group"><label>Full Name</label><input type="text" id="user-fullname" placeholder="e.g. Jane Smith"></div>
+    <div class="form-group"><label>Username</label><input type="text" id="user-username" placeholder="e.g. jsmith"></div>
+    <div class="form-group"><label>Password</label><input type="password" id="user-password" placeholder="Leave blank to keep existing"></div>
+    <div class="form-group"><label>Role</label>
+      <select id="user-role">
+        <option value="staff">Staff</option>
+        <option value="admin">Admin</option>
+      </select>
+    </div>
+    <div class="modal-footer">
+      <button class="btn btn-ghost" onclick="closeModal('modal-user')">Cancel</button>
+      <button class="btn btn-red" onclick="saveUser()">💾 Save Account</button>
+    </div>
+  </div>
+</div>
+
+<!-- Confirm Modal -->
+<div class="modal-overlay hidden" id="modal-confirm">
+  <div class="modal" style="max-width:360px;">
+    <div class="modal-header">
+      <div class="modal-title" style="font-size:22px;">⚠️ Confirm</div>
+      <button class="modal-close" onclick="closeModal('modal-confirm')">✕</button>
+    </div>
+    <p id="confirm-text" style="color:#ccc;margin-bottom:20px;font-size:14px;"></p>
+    <div class="modal-footer">
+      <button class="btn btn-ghost" onclick="closeModal('modal-confirm')">Cancel</button>
+      <button class="btn btn-danger" id="confirm-btn">Confirm</button>
+    </div>
+  </div>
+</div>
+
+<script>
+// =============================================
+//  DATA LAYER — localStorage with JSON
+// =============================================
+const DB = {
+  get(key) { try { return JSON.parse(localStorage.getItem('rap_' + key)) || []; } catch { return []; } },
+  getObj(key) { try { return JSON.parse(localStorage.getItem('rap_' + key)) || {}; } catch { return {}; } },
+  set(key, val) { localStorage.setItem('rap_' + key, JSON.stringify(val)); },
+  push(key, item) { const arr = DB.get(key); arr.push(item); DB.set(key, arr); return item; },
+  update(key, id, newData) {
+    const arr = DB.get(key);
+    const i = arr.findIndex(x => x.id === id);
+    if (i > -1) { arr[i] = { ...arr[i], ...newData }; DB.set(key, arr); }
+    return arr;
+  },
+  remove(key, id) { const arr = DB.get(key).filter(x => x.id !== id); DB.set(key, arr); return arr; }
+};
+
+function uid() { return Date.now().toString(36) + Math.random().toString(36).slice(2); }
+
+// =============================================
+//  SEED DEFAULT DATA
+// =============================================
+function seedDefaults() {
+  if (!DB.get('users').length) {
+    DB.set('users', [
+      { id: uid(), username: 'admin', password: 'admin123', fullName: 'Manager', role: 'admin' },
+      { id: uid(), username: 'staff', password: 'staff123', fullName: 'Staff Member', role: 'staff' }
+    ]);
+  }
+  if (!DB.get('employees').length) {
+    DB.set('employees', [
+      { id: uid(), name: 'Angela Thompson', position: 'Manager', phone: '(419) 555-0101', email: 'angela@redangelpizza.com', startDate: '2020-01-15', img: '' },
+      { id: uid(), name: 'Mike Rodriguez', position: 'Cook', phone: '(419) 555-0202', email: 'mike@redangelpizza.com', startDate: '2021-06-01', img: '' },
+      { id: uid(), name: 'Sara Lee', position: 'Cashier', phone: '(419) 555-0303', email: 'sara@redangelpizza.com', startDate: '2022-03-10', img: '' }
+    ]);
+  }
+  if (!DB.get('rules').length) {
+    DB.set('rules', [
+      { id: uid(), title: 'Attendance & Punctuality', text: 'All staff are expected to arrive at least 5 minutes before their scheduled shift. Tardiness of more than 10 minutes must be communicated to a manager immediately. Three unexcused absences may result in termination.' },
+      { id: uid(), title: 'Dress Code & Hygiene', text: 'All employees must wear the Red Angel Pizza uniform. Hair must be tied back in the kitchen. Hands must be washed frequently, especially after handling raw ingredients, trash, or personal items.' },
+      { id: uid(), title: 'Customer Service', text: 'Every customer interaction should be professional, friendly, and reflect the Red Angel brand. Complaints must be escalated to a manager promptly. No personal phone use while serving customers.' },
+      { id: uid(), title: 'Food Safety', text: 'All staff must follow Ohio food safety regulations. Proper glove usage, temperature monitoring, and FIFO (First In First Out) product rotation are mandatory. Report any food safety concerns immediately.' },
+      { id: uid(), title: 'Phone & Personal Device Policy', text: 'Personal phone use is restricted to break times only. Do not take personal calls on the restaurant floor. Excessive phone usage may result in disciplinary action.' }
+    ]);
+  }
+  if (!DB.getObj('site').name) {
+    DB.set('site', { name: 'Red Angel Pizza', location: 'Hicksville, OH', phone: '', address: '' });
+  }
+}
+
+// =============================================
+//  AUTH
+// =============================================
+let currentUser = null;
+
+function doLogin() {
+  const u = document.getElementById('login-user').value.trim();
+  const p = document.getElementById('login-pass').value.trim();
+  const users = DB.get('users');
+  const user = users.find(x => x.username === u && x.password === p);
+  if (!user) {
+    const el = document.getElementById('login-error');
+    el.textContent = 'Invalid username or password. Please try again.';
+    el.classList.remove('hidden');
+    return;
+  }
+  currentUser = user;
+  sessionStorage.setItem('rap_session', JSON.stringify(user));
+  initApp();
+}
+
+function doLogout() {
+  currentUser = null;
+  sessionStorage.removeItem('rap_session');
+  document.getElementById('login-screen').classList.remove('hidden');
+  document.getElementById('app').classList.add('hidden');
+  document.getElementById('login-user').value = '';
+  document.getElementById('login-pass').value = '';
+  document.getElementById('login-error').classList.add('hidden');
+}
+
+function restoreSession() {
+  try {
+    const s = sessionStorage.getItem('rap_session');
+    if (s) {
+      const u = JSON.parse(s);
+      const users = DB.get('users');
+      const fresh = users.find(x => x.id === u.id);
+      if (fresh) { currentUser = fresh; return true; }
+    }
+  } catch {}
+  return false;
+}
+
+// =============================================
+//  APP INIT
+// =============================================
+function initApp() {
+  document.getElementById('login-screen').classList.add('hidden');
+  document.getElementById('app').classList.remove('hidden');
+
+  // Update sidebar user info
+  document.getElementById('sidebar-name').textContent = currentUser.fullName;
+  document.getElementById('sidebar-role').textContent = currentUser.role === 'admin' ? '⭐ Admin' : 'Staff';
+  const av = document.getElementById('sidebar-avatar');
+  av.textContent = currentUser.fullName[0].toUpperCase();
+
+  // Show/hide admin elements
+  const adminEls = document.querySelectorAll('.admin-only');
+  adminEls.forEach(el => {
+    if (currentUser.role === 'admin') el.classList.remove('hidden');
+    else el.classList.add('hidden');
+  });
+
+  // Welcome date
+  document.getElementById('welcome-name').textContent = currentUser.fullName.split(' ')[0] + '!';
+  const now = new Date();
+  document.getElementById('welcome-date').textContent = now.toLocaleDateString('en-US', { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' });
+
+  updateStats();
+  renderEmployees();
+  renderRules();
+  renderShifts();
+  renderSchedule();
+  renderChat();
+  if (currentUser.role === 'admin') renderAccounts();
+  updateBadges();
+
+  // Listen for storage changes (other tabs)
+  window.addEventListener('storage', (e) => {
+    if (e.key && e.key.startsWith('rap_')) {
+      updateStats(); renderChat(); updateBadges();
+    }
+  });
+
+  // Poll for new messages every 5s
+  setInterval(pollMessages, 5000);
+}
+
+let lastMsgCount = 0;
+function pollMessages() {
+  const msgs = DB.get('messages');
+  if (msgs.length > lastMsgCount && lastMsgCount > 0) {
+    const newMsgs = msgs.slice(lastMsgCount);
+    newMsgs.forEach(m => {
+      if (m.userId !== currentUser.id) {
+        showToast('💬 ' + m.sender, m.text.slice(0, 60));
+        incrementBadge('chat-badge');
+        document.getElementById('notif-dot').classList.remove('hidden');
+      }
+    });
+    renderChat();
+  }
+  lastMsgCount = msgs.length;
+}
+
+function updateStats() {
+  document.getElementById('stat-employees').textContent = DB.get('employees').length;
+  document.getElementById('stat-shifts').textContent = DB.get('shifts').filter(s => s.status === 'pending').length;
+  const today = new Date().toDateString();
+  document.getElementById('stat-messages').textContent = DB.get('messages').filter(m => new Date(m.ts).toDateString() === today).length;
+  document.getElementById('stat-rules').textContent = DB.get('rules').length;
+}
+
+function updateBadges() {
+  const pending = DB.get('shifts').filter(s => s.status === 'pending').length;
+  const shiftBadge = document.getElementById('shift-badge');
+  if (pending > 0 && currentUser.role === 'admin') {
+    shiftBadge.textContent = pending;
+    shiftBadge.classList.remove('hidden');
+  } else {
+    shiftBadge.classList.add('hidden');
+  }
+}
+
+function incrementBadge(id) {
+  const el = document.getElementById(id);
+  const cur = parseInt(el.textContent) || 0;
+  el.textContent = cur + 1;
+  el.classList.remove('hidden');
+}
+
+// =============================================
+//  NAVIGATION
+// =============================================
+let currentPage = 'dashboard';
+function showPage(page) {
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.nav-item').forEach(n => n.classList.remove('active'));
+  document.getElementById('page-' + page).classList.add('active');
+  document.querySelector(`.nav-item[data-page="${page}"]`)?.classList.add('active');
+  currentPage = page;
+  const titles = {
+    dashboard: 'Dashboard', directory: 'Employee Directory', schedule: 'Monthly Schedule',
+    rules: 'Staff Rules', shifts: 'Shift Change Portal', chat: 'Group Chat', admin: 'Admin Panel'
+  };
+  document.getElementById('topbar-title').textContent = titles[page] || page;
+
+  if (page === 'chat') {
+    document.getElementById('chat-badge').classList.add('hidden');
+    document.getElementById('notif-dot').classList.add('hidden');
+    document.getElementById('chat-badge').textContent = '0';
+    setTimeout(() => {
+      const cm = document.getElementById('chat-messages');
+      cm.scrollTop = cm.scrollHeight;
+    }, 50);
+  }
+  if (page === 'admin') { renderAccounts(); }
+  closeSidebar();
+}
+
+function toggleSidebar() {
+  document.getElementById('sidebar').classList.toggle('open');
+  document.getElementById('sidebar-overlay').classList.toggle('visible');
+}
+function closeSidebar() {
+  document.getElementById('sidebar').classList.remove('open');
+  document.getElementById('sidebar-overlay').classList.remove('visible');
+}
+
+// =============================================
+//  EMPLOYEES
+// =============================================
+function renderEmployees() {
+  const q = document.getElementById('emp-search')?.value.toLowerCase() || '';
+  const employees = DB.get('employees').filter(e =>
+    e.name.toLowerCase().includes(q) || e.position.toLowerCase().includes(q)
+  );
+  const grid = document.getElementById('emp-grid');
+  if (!employees.length) {
+    grid.innerHTML = `<div class="empty-state"><div class="empty-icon">👥</div><p>No employees found.</p>${currentUser.role==='admin'?'<button class="btn btn-red btn-sm" onclick="openAddEmployee()">+ Add First Employee</button>':''}</div>`;
+    return;
+  }
+  grid.innerHTML = employees.map(e => `
+    <div class="emp-card">
+      <div class="emp-img">${e.img ? `<img src="${e.img}" alt="${e.name}">` : `<span style="font-size:60px;">👤</span>`}</div>
+      <div class="emp-body">
+        <div class="emp-name">${e.name}</div>
+        <div class="emp-pos">🍕 ${e.position}</div>
+        <div class="emp-phone">📞 ${e.phone || 'No phone'}</div>
+        ${e.email ? `<div class="emp-phone" style="margin-top:4px;">✉️ ${e.email}</div>` : ''}
+        ${e.startDate ? `<div class="emp-phone" style="margin-top:4px;">📅 Since ${formatDate(e.startDate)}</div>` : ''}
+        ${currentUser.role==='admin' ? `
+        <div class="emp-actions">
+          <button class="btn btn-ghost btn-sm" onclick="openEditEmployee('${e.id}')">✏️ Edit</button>
+          <button class="btn btn-danger btn-sm" onclick="confirmDelete('employees','${e.id}',renderEmployees)">🗑️</button>
+        </div>` : ''}
+      </div>
+    </div>
+  `).join('');
+}
+
+function openAddEmployee() {
+  document.getElementById('emp-edit-id').value = '';
+  document.getElementById('emp-modal-title').textContent = 'Add Employee';
+  document.getElementById('emp-name').value = '';
+  document.getElementById('emp-phone').value = '';
+  document.getElementById('emp-email').value = '';
+  document.getElementById('emp-startdate').value = '';
+  document.getElementById('emp-img-data').value = '';
+  document.getElementById('emp-img-preview').innerHTML = '<span id="emp-img-placeholder">📷</span>';
+  openModal('modal-employee');
+}
+
+function openEditEmployee(id) {
+  const e = DB.get('employees').find(x => x.id === id);
+  if (!e) return;
+  document.getElementById('emp-edit-id').value = id;
+  document.getElementById('emp-modal-title').textContent = 'Edit Employee';
+  document.getElementById('emp-name').value = e.name;
+  document.getElementById('emp-position').value = e.position;
+  document.getElementById('emp-phone').value = e.phone;
+  document.getElementById('emp-email').value = e.email || '';
+  document.getElementById('emp-startdate').value = e.startDate || '';
+  document.getElementById('emp-img-data').value = e.img || '';
+  const prev = document.getElementById('emp-img-preview');
+  prev.innerHTML = e.img ? `<img src="${e.img}">` : '<span id="emp-img-placeholder">📷</span>';
+  openModal('modal-employee');
+}
+
+function previewEmpImg(input) {
+  const file = input.files[0];
+  if (!file) return;
+  const reader = new FileReader();
+  reader.onload = (ev) => {
+    document.getElementById('emp-img-data').value = ev.target.result;
+    document.getElementById('emp-img-preview').innerHTML = `<img src="${ev.target.result}">`;
+  };
+  reader.readAsDataURL(file);
+}
+
+function saveEmployee() {
+  const id = document.getElementById('emp-edit-id').value;
+  const data = {
+    name: document.getElementById('emp-name').value.trim(),
+    position: document.getElementById('emp-position').value,
+    phone: document.getElementById('emp-phone').value.trim(),
+    email: document.getElementById('emp-email').value.trim(),
+    startDate: document.getElementById('emp-startdate').value,
+    img: document.getElementById('emp-img-data').value
+  };
+  if (!data.name) { alert('Please enter a name.'); return; }
+  if (id) DB.update('employees', id, data);
+  else DB.push('employees', { id: uid(), ...data });
+  closeModal('modal-employee');
+  renderEmployees();
+  updateStats();
+  showToast('✅ Employee Saved', data.name + ' has been saved.');
+}
+
+// =============================================
+//  RULES
+// =============================================
+function renderRules() {
+  const rules = DB.get('rules');
+  const list = document.getElementById('rules-list');
+  if (!rules.length) {
+    list.innerHTML = `<div class="empty-state"><div class="empty-icon">📋</div><p>No rules added yet.</p>${currentUser.role==='admin'?'<button class="btn btn-red btn-sm" onclick="openAddRule()">+ Add First Rule</button>':''}</div>`;
+    return;
+  }
+  list.innerHTML = rules.map((r, i) => `
+    <div class="rule-item">
+      <div class="rule-num">${String(i+1).padStart(2,'0')}</div>
+      <div class="rule-title">${r.title}</div>
+      <div class="rule-text">${r.text}</div>
+      ${currentUser.role==='admin' ? `
+      <div class="rule-actions">
+        <button class="btn btn-ghost btn-sm" onclick="openEditRule('${r.id}')">✏️ Edit</button>
+        <button class="btn btn-danger btn-sm" onclick="confirmDelete('rules','${r.id}',renderRules)">🗑️ Delete</button>
+      </div>` : ''}
+    </div>
+  `).join('');
+}
+
+function openAddRule() {
+  document.getElementById('rule-edit-id').value = '';
+  document.getElementById('rule-modal-title').textContent = 'Add Rule';
+  document.getElementById('rule-title').value = '';
+  document.getElementById('rule-text').value = '';
+  openModal('modal-rule');
+}
+
+function openEditRule(id) {
+  const r = DB.get('rules').find(x => x.id === id);
+  if (!r) return;
+  document.getElementById('rule-edit-id').value = id;
+  document.getElementById('rule-modal-title').textContent = 'Edit Rule';
+  document.getElementById('rule-title').value = r.title;
+  document.getElementById('rule-text').value = r.text;
+  openModal('modal-rule');
+}
+
+function saveRule() {
+  const id = document.getElementById('rule-edit-id').value;
+  const data = {
+    title: document.getElementById('rule-title').value.trim(),
+    text: document.getElementById('rule-text').value.trim()
+  };
+  if (!data.title) { alert('Please enter a rule title.'); return; }
+  if (id) DB.update('rules', id, data);
+  else DB.push('rules', { id: uid(), ...data });
+  closeModal('modal-rule');
+  renderRules();
+  updateStats();
+  showToast('✅ Rule Saved', data.title + ' has been saved.');
+}
+
+// =============================================
+//  SCHEDULE
+// =============================================
+let scheduleYear = new Date().getFullYear();
+let scheduleMonth = new Date().getMonth();
+
+function changeMonth(dir) {
+  scheduleMonth += dir;
+  if (scheduleMonth > 11) { scheduleMonth = 0; scheduleYear++; }
+  if (scheduleMonth < 0) { scheduleMonth = 11; scheduleYear--; }
+  renderSchedule();
+}
+
+function renderSchedule() {
+  const months = ['January','February','March','April','May','June','July','August','September','October','November','December'];
+  const days = ['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];
+  const label = months[scheduleMonth] + ' ' + scheduleYear;
+  document.getElementById('schedule-month-label').textContent = label;
+  document.getElementById('month-display').textContent = label;
+
+  const allShifts = DB.get('schedule');
+  const monthShifts = allShifts.filter(s => {
+    const d = new Date(s.date + 'T00:00:00');
+    return d.getMonth() === scheduleMonth && d.getFullYear() === scheduleYear;
+  });
+
+  // Calendar grid — 7 days
+  const grid = document.getElementById('schedule-grid');
+  const firstDay = new Date(scheduleYear, scheduleMonth, 1).getDay();
+  const daysInMonth = new Date(scheduleYear, scheduleMonth + 1, 0).getDate();
+
+  // Show week view for current week
+  const today = new Date();
+  const startOfWeek = new Date(today);
+  startOfWeek.setDate(today.getDate() - today.getDay());
+
+  grid.innerHTML = days.map((day, di) => {
+    const d = new Date(startOfWeek);
+    d.setDate(startOfWeek.getDate() + di);
+    const dateStr = d.toISOString().split('T')[0];
+    const dayShifts = monthShifts.filter(s => s.date === dateStr);
+    const isToday = d.toDateString() === today.toDateString();
+    return `
+      <div class="day-col" style="${isToday ? 'border-color:var(--yellow);' : ''}">
+        <div class="day-header" style="${isToday ? 'background:var(--yellow);color:var(--black);' : ''}">
+          ${day}<div class="day-date">${d.getMonth()+1}/${d.getDate()}</div>
+        </div>
+        <div class="day-shifts">
+          ${dayShifts.map(s => `
+            <div class="shift-chip">
+              <div class="shift-name">${s.empName}</div>
+              <div class="shift-time">${fmt12(s.start)}–${fmt12(s.end)}</div>
+            </div>
+          `).join('') || '<span style="font-size:10px;color:#444;">Off</span>'}
+        </div>
+      </div>
+    `;
+  }).join('');
+
+  // Full month list
+  const tbody = document.getElementById('schedule-tbody');
+  if (!monthShifts.length) {
+    tbody.innerHTML = '<tr><td colspan="6" style="text-align:center;color:#555;padding:24px;">No shifts scheduled this month.</td></tr>';
+    return;
+  }
+  const sorted = [...monthShifts].sort((a,b) => a.date.localeCompare(b.date));
+  tbody.innerHTML = sorted.map(s => `
+    <tr>
+      <td><strong>${s.empName}</strong></td>
+      <td>${formatDate(s.date)}</td>
+      <td>${fmt12(s.start)}</td>
+      <td>${fmt12(s.end)}</td>
+      <td>${s.role || '—'}</td>
+      <td class="admin-only">${currentUser.role==='admin' ? `<button class="btn btn-danger btn-sm" onclick="confirmDelete('schedule','${s.id}',renderSchedule)">🗑️</button>` : ''}</td>
+    </tr>
+  `).join('');
+
+  // Hide admin column for non-admins
+  document.querySelectorAll('#schedule-list .admin-only').forEach(el => {
+    el.style.display = currentUser.role === 'admin' ? '' : 'none';
+  });
+}
+
+function openAddShiftEntry() {
+  const emps = DB.get('employees');
+  const sel = document.getElementById('sched-emp');
+  sel.innerHTML = '<option value="">Select Employee...</option>' +
+    emps.map(e => `<option value="${e.name}">${e.name}</option>`).join('');
+  document.getElementById('sched-date').value = new Date().toISOString().split('T')[0];
+  document.getElementById('sched-start').value = '16:00';
+  document.getElementById('sched-end').value = '22:00';
+  document.getElementById('sched-role').value = '';
+  document.getElementById('sched-notes').value = '';
+  openModal('modal-schedule');
+}
+
+function saveScheduleEntry() {
+  const empName = document.getElementById('sched-emp').value;
+  const date = document.getElementById('sched-date').value;
+  if (!empName || !date) { alert('Please select an employee and date.'); return; }
+  DB.push('schedule', {
+    id: uid(), empName, date,
+    start: document.getElementById('sched-start').value,
+    end: document.getElementById('sched-end').value,
+    role: document.getElementById('sched-role').value,
+    notes: document.getElementById('sched-notes').value
+  });
+  closeModal('modal-schedule');
+  renderSchedule();
+  showToast('📅 Shift Added', empName + ' scheduled for ' + formatDate(date));
+}
+
+// =============================================
+//  SHIFT REQUESTS
+// =============================================
+function renderShifts() {
+  const shifts = DB.get('shifts');
+  const myShifts = shifts.filter(s => s.userId === currentUser.id);
+  const myDiv = document.getElementById('my-shift-requests');
+
+  myDiv.innerHTML = `
+    <div class="card">
+      <div class="card-title">📋 My Shift Change Requests</div>
+      ${!myShifts.length ? `<div class="empty-state"><div class="empty-icon">🔄</div><p>You have no shift change requests yet.</p></div>` :
+      myShifts.map(s => shiftCard(s, false)).join('')}
+    </div>
+  `;
+
+  if (currentUser.role === 'admin') {
+    const allDiv = document.getElementById('all-shift-requests');
+    const pending = shifts.filter(s => s.status === 'pending');
+    allDiv.innerHTML = `
+      <div class="card">
+        <div class="card-title">⚙️ All Pending Requests (Admin)</div>
+        ${!pending.length ? `<div class="empty-state"><div class="empty-icon">✅</div><p>No pending requests.</p></div>` :
+        pending.map(s => shiftCard(s, true)).join('')}
+      </div>
+      <div class="card">
+        <div class="card-title">📜 All Requests History</div>
+        ${shifts.map(s => shiftCard(s, true)).join('')}
+      </div>
+    `;
+  }
+  updateBadges();
+}
+
+function shiftCard(s, isAdmin) {
+  const badgeClass = s.status === 'pending' ? 'badge-pending' : s.status === 'approved' ? 'badge-approved' : 'badge-denied';
+  return `
+    <div class="shift-request">
+      <div class="shift-request-info">
+        <div class="shift-request-name">👤 ${s.senderName}</div>
+        <div class="shift-request-details">
+          📅 My shift: ${formatDate(s.myDate)} at ${fmt12(s.myTime)}<br>
+          🔄 Swap with: ${s.swapName || 'Open request'}<br>
+          💬 ${s.reason}
+        </div>
+        <div style="margin-top:8px;font-size:11px;color:#666;">${new Date(s.ts).toLocaleString()}</div>
+      </div>
+      <div style="display:flex;flex-direction:column;align-items:flex-end;gap:8px;">
+        <span class="shift-badge ${badgeClass}">${s.status.toUpperCase()}</span>
+        ${isAdmin && s.status === 'pending' ? `
+          <button class="btn btn-yellow btn-sm" onclick="updateShiftStatus('${s.id}','approved')">✅ Approve</button>
+          <button class="btn btn-danger btn-sm" onclick="updateShiftStatus('${s.id}','denied')">✕ Deny</button>
+        ` : ''}
+      </div>
+    </div>
+  `;
+}
+
+function openShiftRequest() {
+  document.getElementById('sr-mydate').value = new Date().toISOString().split('T')[0];
+  document.getElementById('sr-mytime').value = '';
+  document.getElementById('sr-swapname').value = '';
+  document.getElementById('sr-reason').value = '';
+  openModal('modal-shift');
+}
+
+function saveShiftRequest() {
+  const data = {
+    id: uid(),
+    userId: currentUser.id,
+    senderName: currentUser.fullName,
+    myDate: document.getElementById('sr-mydate').value,
+    myTime: document.getElementById('sr-mytime').value,
+    swapName: document.getElementById('sr-swapname').value.trim(),
+    reason: document.getElementById('sr-reason').value.trim(),
+    status: 'pending',
+    ts: Date.now()
+  };
+  if (!data.myDate || !data.reason) { alert('Please fill in date and reason.'); return; }
+  DB.push('shifts', data);
+  closeModal('modal-shift');
+  renderShifts();
+  showToast('📤 Request Submitted', 'Your shift change request has been submitted.');
+}
+
+function updateShiftStatus(id, status) {
+  DB.update('shifts', id, { status });
+  renderShifts();
+  showToast('✅ Updated', 'Shift request has been ' + status + '.');
+}
+
+// =============================================
+//  CHAT
+// =============================================
+function renderChat() {
+  const messages = DB.get('messages');
+  lastMsgCount = messages.length;
+  const container = document.getElementById('chat-messages');
+  if (!messages.length) {
+    container.innerHTML = `<div class="empty-state"><div class="empty-icon">💬</div><p>No messages yet. Say hello to the team!</p></div>`;
+    return;
+  }
+  container.innerHTML = messages.map(m => {
+    const isMine = m.userId === currentUser.id;
+    return `
+      <div class="chat-msg ${isMine ? 'mine' : ''}">
+        <div class="chat-avatar">${m.avatarImg ? `<img src="${m.avatarImg}">` : m.sender[0].toUpperCase()}</div>
+        <div class="chat-bubble">
+          ${!isMine ? `<div class="chat-msg-sender">${m.sender}</div>` : ''}
+          <div class="chat-msg-text">${escHtml(m.text)}</div>
+          <div class="chat-msg-time">${new Date(m.ts).toLocaleTimeString('en-US', {hour:'numeric',minute:'2-digit'})}</div>
+        </div>
+      </div>
+    `;
+  }).join('');
+  container.scrollTop = container.scrollHeight;
+}
+
+function sendChat() {
+  const input = document.getElementById('chat-input');
+  const text = input.value.trim();
+  if (!text) return;
+
+  DB.push('messages', {
+    id: uid(),
+    userId: currentUser.id,
+    sender: currentUser.fullName,
+    text,
+    ts: Date.now()
+  });
+  input.value = '';
+  renderChat();
+  updateStats();
+
+  // Notify notification dot for other users (simulate)
+  showToast('💬 Message sent', 'Your message was sent to the team!');
+}
+
+// =============================================
+//  ADMIN — ACCOUNTS
+// =============================================
+function renderAccounts() {
+  const users = DB.get('users');
+  const div = document.getElementById('accounts-list');
+  if (!div) return;
+  div.innerHTML = users.map(u => `
+    <div class="shift-request">
+      <div class="shift-request-info">
+        <div class="shift-request-name">👤 ${u.fullName}</div>
+        <div class="shift-request-details">
+          Username: <strong>${u.username}</strong> &nbsp;·&nbsp;
+          Role: <span style="color:${u.role==='admin'?'var(--yellow)':'#aaa'}">${u.role}</span>
+        </div>
+      </div>
+      <div style="display:flex;gap:8px;">
+        <button class="btn btn-ghost btn-sm" onclick="openEditUser('${u.id}')">✏️ Edit</button>
+        ${u.id !== currentUser.id ? `<button class="btn btn-danger btn-sm" onclick="confirmDelete('users','${u.id}',renderAccounts)">🗑️</button>` : ''}
+      </div>
+    </div>
+  `).join('');
+}
+
+function openAddUser() {
+  document.getElementById('user-edit-id').value = '';
+  document.getElementById('user-modal-title').textContent = 'New Account';
+  document.getElementById('user-fullname').value = '';
+  document.getElementById('user-username').value = '';
+  document.getElementById('user-password').value = '';
+  document.getElementById('user-role').value = 'staff';
+  openModal('modal-user');
+}
+
+function openEditUser(id) {
+  const u = DB.get('users').find(x => x.id === id);
+  if (!u) return;
+  document.getElementById('user-edit-id').value = id;
+  document.getElementById('user-modal-title').textContent = 'Edit Account';
+  document.getElementById('user-fullname').value = u.fullName;
+  document.getElementById('user-username').value = u.username;
+  document.getElementById('user-password').value = '';
+  document.getElementById('user-role').value = u.role;
+  openModal('modal-user');
+}
+
+function saveUser() {
+  const id = document.getElementById('user-edit-id').value;
+  const fullName = document.getElementById('user-fullname').value.trim();
+  const username = document.getElementById('user-username').value.trim().toLowerCase();
+  const password = document.getElementById('user-password').value;
+  const role = document.getElementById('user-role').value;
+  if (!fullName || !username) { alert('Please fill in name and username.'); return; }
+
+  const users = DB.get('users');
+  const conflict = users.find(u => u.username === username && u.id !== id);
+  if (conflict) { alert('Username already taken.'); return; }
+
+  if (id) {
+    const existing = users.find(u => u.id === id);
+    const updated = { fullName, username, role };
+    if (password) updated.password = password;
+    DB.update('users', id, updated);
+    if (currentUser.id === id) {
+      currentUser = { ...currentUser, ...updated };
+      sessionStorage.setItem('rap_session', JSON.stringify(currentUser));
+      document.getElementById('sidebar-name').textContent = currentUser.fullName;
+    }
+  } else {
+    if (!password) { alert('Please set a password for the new account.'); return; }
+    DB.push('users', { id: uid(), fullName, username, password, role });
+  }
+  closeModal('modal-user');
+  renderAccounts();
+  showToast('✅ Account Saved', fullName + '\'s account has been saved.');
+}
+
+// =============================================
+//  ADMIN — SITE SETTINGS
+// =============================================
+function saveSiteSettings() {
+  DB.set('site', {
+    name: document.getElementById('site-name').value,
+    location: document.getElementById('site-location').value,
+    phone: document.getElementById('site-phone').value,
+    address: document.getElementById('site-address').value
+  });
+  showToast('✅ Settings Saved', 'Site settings updated.');
+}
+
+function clearData(key) {
+  DB.set(key, []);
+  showToast('🗑️ Cleared', key + ' data has been cleared.');
+  renderChat(); renderShifts(); renderSchedule(); updateStats();
+}
+
+// =============================================
+//  ADMIN TABS
+// =============================================
+function showAdminTab(tab) {
+  document.querySelectorAll('.admin-tab').forEach(t => t.classList.remove('active'));
+  document.querySelectorAll('.admin-tab-content').forEach(t => t.classList.remove('active'));
+  document.querySelector(`.admin-tab[onclick="showAdminTab('${tab}')"]`)?.classList.add('active');
+  document.getElementById('atab-' + tab)?.classList.add('active');
+}
+
+// =============================================
+//  EXPORT
+// =============================================
+function exportData(key) {
+  const data = DB.get(key);
+  const blob = new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' });
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = 'redangel_' + key + '_' + Date.now() + '.json';
+  a.click();
+}
+
+// =============================================
+//  MODAL HELPERS
+// =============================================
+function openModal(id) { document.getElementById(id).classList.remove('hidden'); }
+function closeModal(id) { document.getElementById(id).classList.add('hidden'); }
+
+let confirmCallback = null;
+function confirmDelete(key, id, cb) {
+  document.getElementById('confirm-text').textContent = 'Are you sure you want to delete this item? This cannot be undone.';
+  document.getElementById('confirm-btn').onclick = () => {
+    DB.remove(key, id);
+    closeModal('modal-confirm');
+    cb();
+    updateStats();
+    showToast('🗑️ Deleted', 'Item removed.');
+  };
+  openModal('modal-confirm');
+}
+
+// Close modal on overlay click
+document.querySelectorAll('.modal-overlay').forEach(o => {
+  o.addEventListener('click', (e) => {
+    if (e.target === o) closeModal(o.id);
+  });
+});
+
+// =============================================
+//  TOAST
+// =============================================
+function showToast(title, body) {
+  const container = document.getElementById('toast-container');
+  const toast = document.createElement('div');
+  toast.className = 'toast';
+  toast.innerHTML = `<div class="toast-title">${title}</div><div class="toast-body">${body}</div>`;
+  container.appendChild(toast);
+  setTimeout(() => toast.remove(), 5000);
+}
+
+// =============================================
+//  UTILS
+// =============================================
+function formatDate(str) {
+  if (!str) return '—';
+  const d = new Date(str + 'T00:00:00');
+  return d.toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' });
+}
+
+function fmt12(t) {
+  if (!t) return '—';
+  const [h, m] = t.split(':').map(Number);
+  const ampm = h >= 12 ? 'PM' : 'AM';
+  const h12 = h % 12 || 12;
+  return `${h12}:${String(m).padStart(2,'0')} ${ampm}`;
+}
+
+function escHtml(s) {
+  return s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/\n/g,'<br>');
+}
+
+// =============================================
+//  KEYBOARD
+// =============================================
+document.addEventListener('keydown', (e) => {
+  if (e.key === 'Escape') {
+    document.querySelectorAll('.modal-overlay:not(.hidden)').forEach(m => m.classList.add('hidden'));
+  }
+});
+
+// Login on Enter
+document.getElementById('login-pass').addEventListener('keydown', e => {
+  if (e.key === 'Enter') doLogin();
+});
+document.getElementById('login-user').addEventListener('keydown', e => {
+  if (e.key === 'Enter') document.getElementById('login-pass').focus();
+});
+
+// =============================================
+//  BOOT
+// =============================================
+seedDefaults();
+if (restoreSession()) {
+  initApp();
+} else {
+  document.getElementById('login-screen').classList.remove('hidden');
+}
+</script>
+</body>
+</html>
